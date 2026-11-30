@@ -2,4 +2,4 @@
 # It is its only purpose.
 
 # Note: When renovate alerts about a new version of keycloak, please follow the `DEVELOPER.md` new release procedure.
-FROM registry.camunda.cloud/vendor-ee/keycloak:26@sha256:99e4d979498cd6e0930bc165fdd7498bce4a3487f242967f8bb3dff07642bfeb
+FROM registry.camunda.cloud/vendor-ee/keycloak:26@sha256:aced6fc2230ae2c4f92b770ef0f88839650a8717f1d9bb829b77983add057276
