@@ -7,7 +7,7 @@ sources:
         # skopeo --override-os linux inspect docker://registry.camunda.cloud/vendor-ee/keycloak:<tag> --raw | jq '.Digest'
         image:
             repository: registry.camunda.cloud/vendor-ee/keycloak
-            tag: 26.8.2-debian-12-r3@sha256:aced6fc2230ae2c4f92b770ef0f88839650a8717f1d9bb829b77983add057276
+            tag: 26.8.2-debian-12-r4@sha256:cc6d1b461dbab583df902c401bf4ae5df14878d5506c6569e1b4de0dd4e2fb3f
 
     quay:
         # List of all available images with associated sha:
