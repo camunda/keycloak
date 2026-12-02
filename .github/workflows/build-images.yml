@@ -48,8 +48,9 @@ env:
 
 # The repository default is `default_workflow_permissions: write`, so without this block every
 # job below runs with a read/write GITHUB_TOKEN. None of them needs it: the registry logins use
-# Vault AppRole credentials, the matrix outputs travel as artifacts (ACTIONS_RUNTIME_TOKEN, not
-# GITHUB_TOKEN) and `rerun-failed-jobs` dispatches with a dedicated GitHub App token.
+# Vault JWT (OIDC), and only the jobs that log in get `id-token: write`; the matrix outputs travel
+# as artifacts (ACTIONS_RUNTIME_TOKEN, not GITHUB_TOKEN) and `rerun-failed-jobs` dispatches with a
+# dedicated GitHub App token.
 # Jobs that need more than this escalate individually.
 permissions:
     contents: read
