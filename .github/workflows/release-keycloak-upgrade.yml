@@ -133,7 +133,7 @@ jobs:
 
             - name: Generate token for GitHub
               id: generate-github-token
-              uses: camunda/infra-global-github-actions/generate-github-app-token-from-vault-secrets@b795520a00349d39a4dc6fab0db3a3fac26f1346 # main
+              uses: camunda/infra-global-github-actions/generate-github-app-token-from-vault-secrets@d54c4bb50dbcbf50e5ba177db504b8b97ce20a8d # main
               with:
                   github-app-id-vault-key: GITHUB_APP_ID
                   github-app-id-vault-path: secret/data/products/infrastructure-experience/ci/common
@@ -244,7 +244,7 @@ jobs:
         steps:
             - name: Notify in Slack in case of failure
               id: slack-notification
-              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@7a2e0be760ad1d12263a7dea6fd84382c1446a64 # 3.0.16
+              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@ed4352772641c72667c907d841bb45acc206ec9c # 3.0.19
               with:
                   vault_addr: ${{ secrets.VAULT_ADDR }}
                   vault_jwt_path: ${{ secrets.VAULT_JWT_PATH }}

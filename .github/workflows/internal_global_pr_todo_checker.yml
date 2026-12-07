@@ -26,4 +26,4 @@ jobs:
         # No `secrets: inherit`: todo-checker-global reads no secret at all, it works off
         # GITHUB_TOKEN and the permissions it declares itself. Inheriting would hand it every
         # secret this repository holds for nothing.
-        uses: camunda/infraex-common-config/.github/workflows/todo-checker-global.yml@7a2e0be760ad1d12263a7dea6fd84382c1446a64 # 3.0.16
+        uses: camunda/infraex-common-config/.github/workflows/todo-checker-global.yml@ed4352772641c72667c907d841bb45acc206ec9c # 3.0.19
