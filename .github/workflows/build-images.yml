@@ -232,7 +232,7 @@ jobs:
 
             ## Write for matrix outputs workaround
             - name: Write matrix outputs
-              uses: camunda/infraex-common-config/.github/actions/matrix-outputs-write@13da4175c5bc6b36e564f53ef73bd67fc10c8bc1 # feat/shared-composites
+              uses: camunda/infraex-common-config/.github/actions/matrix-outputs-write@22dea12882f57c4d83f9b3eef71feea1c1760f2d # feat/shared-composites
               with:
                   matrix-step-name: ${{ github.job }}
                   matrix-key: ${{ matrix.keycloak_version }}
