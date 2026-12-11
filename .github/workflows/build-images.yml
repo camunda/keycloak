@@ -144,15 +144,14 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
-                  method: jwt
                   path: ${{ secrets.VAULT_JWT_PATH }}
                   role: ${{ secrets.VAULT_JWT_ROLE }}
-                  jwtGithubAudience: ${{ secrets.VAULT_JWT_AUDIENCE }}
-                  exportEnv: false
+                  jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
+                  export_env: 'false'
                   secrets: |
                       secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
                       secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
@@ -163,8 +162,8 @@ jobs:
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
                   REGISTRY: ${{ env.CONTAINER_REGISTRY_HUB }}
-                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.DOCKERHUB_USER }}
-                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.DOCKERHUB_PASSWORD }}
+                  REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).DOCKERHUB_USER }}
+                  REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).DOCKERHUB_PASSWORD }}
               run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
@@ -203,8 +202,8 @@ jobs:
               uses: camunda/infra-global-github-actions/build-docker-image@d54c4bb50dbcbf50e5ba177db504b8b97ce20a8d # main
               with:
                   registry_host: ${{ env.CONTAINER_REGISTRY_CI }}
-                  registry_username: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  registry_password: ${{ steps.secrets.outputs.MACHINE_PWD }}
+                  registry_username: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
+                  registry_password: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
                   force_push: true
                   image_name: ${{ env.CONTAINER_IMAGE_NAME_CI }}
                   build_context: ./keycloak-${{ steps.compute-build-image-name-step.outputs.base_version }}/
@@ -302,15 +301,14 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
-                  method: jwt
                   path: ${{ secrets.VAULT_JWT_PATH }}
                   role: ${{ secrets.VAULT_JWT_ROLE }}
-                  jwtGithubAudience: ${{ secrets.VAULT_JWT_AUDIENCE }}
-                  exportEnv: false
+                  jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
+                  export_env: 'false'
                   secrets: |
                       secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
                       secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
@@ -318,8 +316,8 @@ jobs:
             - name: Login to the registry
               env:
                   REGISTRY: ${{ env.CONTAINER_REGISTRY_CI }}
-                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.MACHINE_PWD }}
+                  REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
               run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
@@ -429,15 +427,14 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
-                  method: jwt
                   path: ${{ secrets.VAULT_JWT_PATH }}
                   role: ${{ secrets.VAULT_JWT_ROLE }}
-                  jwtGithubAudience: ${{ secrets.VAULT_JWT_AUDIENCE }}
-                  exportEnv: true
+                  jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
+                  export_env: 'true'
                   secrets: |
                       secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
                       secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
@@ -451,15 +448,15 @@ jobs:
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
                   REGISTRY: ${{ env.CONTAINER_REGISTRY_HUB }}
-                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.DOCKERHUB_USER }}
-                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.DOCKERHUB_PASSWORD }}
+                  REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).DOCKERHUB_USER }}
+                  REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).DOCKERHUB_PASSWORD }}
               run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Login to the registry
               env:
                   REGISTRY: ${{ env.CONTAINER_REGISTRY_CI }}
-                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.MACHINE_PWD }}
+                  REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
               run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
@@ -736,15 +733,14 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
-                  method: jwt
                   path: ${{ secrets.VAULT_JWT_PATH }}
                   role: ${{ secrets.VAULT_JWT_ROLE }}
-                  jwtGithubAudience: ${{ secrets.VAULT_JWT_AUDIENCE }}
-                  exportEnv: false
+                  jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
+                  export_env: 'false'
                   secrets: |
                       secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
                       secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
@@ -755,8 +751,8 @@ jobs:
             - name: Login to the registry
               env:
                   REGISTRY: ${{ env.CONTAINER_REGISTRY_CI }}
-                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.MACHINE_PWD }}
+                  REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
               run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
@@ -774,10 +770,10 @@ jobs:
               env:
                   KEYCLOAK_VERSION: ${{ matrix.keycloak_version }}
                   BASE_TYPE: ${{ steps.version-vars.outputs.base_type }}
-                  DOCKERHUB_USER: ${{ steps.secrets.outputs.DOCKERHUB_USER }}
-                  DOCKERHUB_PASSWORD: ${{ steps.secrets.outputs.DOCKERHUB_PASSWORD }}
-                  MACHINE_USR: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  MACHINE_PWD: ${{ steps.secrets.outputs.MACHINE_PWD }}
+                  DOCKERHUB_USER: ${{ fromJSON(steps.secrets.outputs.secrets).DOCKERHUB_USER }}
+                  DOCKERHUB_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).DOCKERHUB_PASSWORD }}
+                  MACHINE_USR: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
+                  MACHINE_PWD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
               run: |
                   set -euo pipefail
 
