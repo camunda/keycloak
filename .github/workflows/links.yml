@@ -17,7 +17,7 @@ jobs:
     lint:
         name: links-check
         runs-on: ubuntu-latest
-        # `issues: write` is for the scheduled failure path only: `create-issue-from-file` opens the
+        # `issues: write` is for the scheduled failure path only: the link check opens the
         # "Link Checker Report" issue, and `report-failure-on-slack` reads the `silence: <workflow>`
         # issues of this repository to decide whether the alert is muted.
         permissions:
@@ -44,19 +44,12 @@ jobs:
                   restore-keys: cache-lychee-
 
             - name: Link Checker
-              uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+              uses: camunda/infraex-common-config/.github/actions/lychee-link-check@22dea12882f57c4d83f9b3eef71feea1c1760f2d # feat/shared-composites
               with:
-                  fail: true
-                  args: -c ./lychee-links.toml --cache --max-cache-age 1d . --verbose --no-progress '*.md' './**/*.md'
+                  config: ./lychee-links.toml
                   token: ${{ secrets.GITHUB_TOKEN }}
-
-            - name: Create Issue From File
-              if: failure() && github.event_name == 'schedule'
-              uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
-              with:
-                  title: Link Checker Report
-                  content-filepath: ./lychee/out.md
-                  labels: report, automated issue
+                  cache: 'true'
+                  report-issue: ${{ github.event_name == 'schedule' }}
 
             - name: Notify in Slack in case of failure
               id: slack-notification
