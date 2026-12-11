@@ -134,7 +134,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@ed4352772641c72667c907d841bb45acc206ec9c # 3.0.19
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@097b4173c8a76441f2b443eb183d8422e32e2cf1 # infraex-common-config#692
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}
@@ -283,7 +283,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@ed4352772641c72667c907d841bb45acc206ec9c # 3.0.19
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@097b4173c8a76441f2b443eb183d8422e32e2cf1 # infraex-common-config#692
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -410,7 +410,7 @@ jobs:
                   libreadline-dev tk tk-dev
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@ed4352772641c72667c907d841bb45acc206ec9c # 3.0.19
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@097b4173c8a76441f2b443eb183d8422e32e2cf1 # infraex-common-config#692
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -719,7 +719,7 @@ jobs:
                   buildx-install: true
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@ed4352772641c72667c907d841bb45acc206ec9c # 3.0.19
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@097b4173c8a76441f2b443eb183d8422e32e2cf1 # infraex-common-config#692
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}

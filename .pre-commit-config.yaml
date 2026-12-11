@@ -1,14 +1,10 @@
 ---
 repos:
     - repo: https://github.com/camunda/infraex-common-config
-      rev: 3.0.19 # use tags until renovate supports sha: https://github.com/renovatebot/renovate/issues/22567
+      rev: 097b4173c8a76441f2b443eb183d8422e32e2cf1 # infraex-common-config#692
       hooks:
           - id: update-action-readmes-docker
           - id: action-pin-spacing
-
-    - repo: https://github.com/pre-commit/pre-commit-hooks
-      rev: v6.0.0
-      hooks:
           - id: end-of-file-fixer
           - id: trailing-whitespace
           - id: check-yaml
@@ -17,27 +13,14 @@ repos:
           - id: check-symlinks
           - id: check-shebang-scripts-are-executable
           - id: detect-private-key
-
-    - repo: https://github.com/hadolint/hadolint
-      rev: v2.16.1
-      hooks:
           # The upstream hook entry is `ghcr.io/hadolint/hadolint hadolint`, with no tag,
           # so it resolves to :latest and the linter version drifts away from the `rev`
           # above. That is how 2.15.1 arrived unannounced and turned every branch red
           # without a commit: it enables DL3066, which 2.14.0 did not report.
           # Pinning the image by digest keeps the linter on the version this `rev` names,
           # and lets Renovate move both together.
-          - id: hadolint-docker
-            entry: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d hadolint
-
-    - repo: https://github.com/rhysd/actionlint
-      rev: v1.7.12
-      hooks:
-          - id: actionlint-docker
-
-    - repo: https://github.com/zizmorcore/zizmor-pre-commit
-      rev: v1.33.1
-      hooks:
+          - id: hadolint
+          - id: actionlint
           # Static analysis of GitHub Actions workflows and actions, mirroring the hook adopted
           # in camunda/infraex-common-config#551. It covers what actionlint does not: injection
           # through template expansion, excessive GITHUB_TOKEN permissions, credential
@@ -57,19 +40,14 @@ repos:
           # `unpinned-uses` below the threshold above.
           - id: zizmor
             args: [--no-progress, --min-severity=high, --config=.github/zizmor.yml]
-
-    - repo: https://github.com/renovatebot/pre-commit-hooks
-      rev: 45.20.5
-      hooks:
           - id: renovate-config-validator
             args: [--strict]
-
-    - repo: https://github.com/compilerla/conventional-pre-commit
-      rev: v4.5.0
-      hooks:
           - id: conventional-pre-commit
             stages: [commit-msg]
             args: [--strict, --force-scope]
+          - id: yamllint
+            args: [-c, .yamllint.yaml]
+          - id: yamlfmt
 
     - repo: local
       hooks:
@@ -87,14 +65,3 @@ repos:
             entry: .github/scripts/utils/test_apply_bases_override.sh
             files: ^\.github/scripts/utils/(test_)?apply_bases_override\.sh$
             pass_filenames: false
-
-    - repo: https://github.com/adrienverge/yamllint
-      rev: v1.38.0
-      hooks:
-          - id: yamllint
-            args: [-c, .yamllint.yaml]
-
-    - repo: https://github.com/jumanjihouse/pre-commit-hook-yamlfmt
-      rev: 0.2.3
-      hooks:
-          - id: yamlfmt
