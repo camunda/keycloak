@@ -13,12 +13,30 @@
 # check it with
 # diff <(sed '/^#/d; /^$/d' .tool-versions | sort) <(sed '/^#/d; /^$/d' .tool-versions) && echo ".tool-versions is sorted correctly" || echo ".tool-versions is not sorted correctly"
 
+actionlint 1.7.12
+
 awscli 2.43.4
 
+camunda-yamlfmt 0.17.21
+
+hadolint 2.16.1
+
 just 1.59.0
+
+nodejs 24.22.3
 
 pre-commit 4.7.0
 
 python 3.15.2
 
+# renovate: datasource=npm depName=renovate
+renovate 45.20.5
+
+shellcheck 0.11.0
+
+yamllint 1.38.0
+
 yq 4.54.3
+
+# renovate: datasource=github-releases depName=zizmorcore/zizmor extractVersion=^v(?<version>.+)$
+zizmor 1.33.1
