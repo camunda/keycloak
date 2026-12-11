@@ -1,8 +1,7 @@
 # this file is a recipe file for the project
 
 # Pinned commit of camunda/infraex-common-config, which holds the tool installer
-# renovate: datasource=github-tags depName=camunda/infraex-common-config
-installer_ref := "097b4173c8a76441f2b443eb183d8422e32e2cf1"
+installer_ref := "f85bd911ad21e1b699f1ab2ecae1a6b9b466d400"
 
 # Install the tools of .tool-versions without asdf (https://github.com/camunda/infraex-common-config/blob/main/tooling/README.md)
 install-tooling tool_versions_dir="./":
