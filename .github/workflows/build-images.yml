@@ -247,6 +247,13 @@ jobs:
                   job_name: ${{ github.job }}/${{ matrix.keycloak_version }}
                   build_status: ${{ job.status }}
 
+            - name: Log out of the registries
+              if: always()
+              env:
+                  REGISTRY_0: ${{ env.CONTAINER_REGISTRY_HUB }}
+              run: |
+                  docker logout "$REGISTRY_0"
+
     ## Read matrix outputs
     read-build-image-output:
         runs-on: ubuntu-latest
@@ -346,6 +353,13 @@ jobs:
               with:
                   job_name: ${{ github.job }}/${{ matrix.keycloak_version }}
                   build_status: ${{ job.status }}
+
+            - name: Log out of the registries
+              if: always()
+              env:
+                  REGISTRY_0: ${{ env.CONTAINER_REGISTRY_CI }}
+              run: |
+                  docker logout "$REGISTRY_0"
 
     test-postgres-integ:
         strategy:
@@ -679,6 +693,21 @@ jobs:
                   job_name: ${{ github.job }}/${{ matrix.runner_desc.runner }}/${{ matrix.keycloak_version }}
                   build_status: ${{ job.status }}
 
+            - name: Stop the test environment
+              if: always()
+              env:
+                  COMPOSE_FILE_NAME: ${{ steps.set-compose-file.outputs.compose_file }}
+              run: docker compose -f "$COMPOSE_FILE_NAME" --project-name keycloak down
+
+            - name: Log out of the registries
+              if: always()
+              env:
+                  REGISTRY_0: ${{ env.CONTAINER_REGISTRY_HUB }}
+                  REGISTRY_1: ${{ env.CONTAINER_REGISTRY_CI }}
+              run: |
+                  docker logout "$REGISTRY_0"
+                  docker logout "$REGISTRY_1"
+
     publish-image:
         runs-on: ubuntu-latest
         permissions:
@@ -917,6 +946,15 @@ jobs:
               with:
                   job_name: ${{ github.job }}/${{ matrix.keycloak_version }}
                   build_status: ${{ job.status }}
+
+            - name: Log out of the registries
+              if: always()
+              env:
+                  REGISTRY_0: ${{ env.CONTAINER_REGISTRY_CI }}
+                  REGISTRY_1: ${{ steps.publishing-registry.outputs.publishing_registry }}
+              run: |
+                  docker logout "$REGISTRY_0"
+                  docker logout "$REGISTRY_1"
 
     # Rerun failed jobs running on self-hosted runners in case of network issues or node preemption
     rerun-failed-jobs:
