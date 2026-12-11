@@ -144,7 +144,7 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@cf0cf335977ced8d1401e168497e74289e8a552e # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
@@ -232,19 +232,12 @@ jobs:
 
             ## Write for matrix outputs workaround
             - name: Write matrix outputs
-              env:
-                  STEP_NAME: ${{ github.job }}
-                  MATRIX_KEY: ${{ matrix.keycloak_version }}
-                  FULL_IMAGE_NAME: ${{ steps.compute-image-name-step.outputs.full_image_name }}
-              run: |
-                  jq -cn --arg key "$MATRIX_KEY" --arg value "$FULL_IMAGE_NAME" '{($key): {full_image_name: $value}}' > "$STEP_NAME"
-
-            - name: Upload matrix outputs
-              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              uses: camunda/infraex-common-config/.github/actions/matrix-outputs-write@dc3331afc60e1798dfdd69e3c58407228b95b5f9 # feat/shared-composites
               with:
-                  name: matrix-outputs-${{ github.job }}-${{ matrix.keycloak_version }}
-                  path: ${{ github.job }}
-                  if-no-files-found: error
+                  matrix-step-name: ${{ github.job }}
+                  matrix-key: ${{ matrix.keycloak_version }}
+                  outputs: |
+                      full_image_name: ${{ steps.compute-image-name-step.outputs.full_image_name }}
 
             - name: Observe build status
               if: always()
@@ -301,7 +294,7 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@cf0cf335977ced8d1401e168497e74289e8a552e # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
@@ -427,7 +420,7 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@cf0cf335977ced8d1401e168497e74289e8a552e # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
@@ -733,7 +726,7 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@06d2e7bc9c2d1c119441b2b8fd07092e9c93e873 # feat/vault-secrets-composite
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@cf0cf335977ced8d1401e168497e74289e8a552e # feat/vault-secrets-composite
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
