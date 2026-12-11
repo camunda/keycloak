@@ -22,12 +22,12 @@ runs:
     using: composite
     steps:
         - name: Run ${{ inputs.project_name }} compose
-          uses: hoverkraft-tech/compose-action@2b5b9a275511b1f6f417d2095608d6290c10aec4 # v3.2.2
-          with:
-              compose-file: |
-                  ${{ inputs.compose_file }}
-              compose-flags: --project-name ${{ inputs.project_name }}
-              cwd: ${{ inputs.cwd }}
+          shell: bash
+          working-directory: ${{ inputs.cwd }}
+          env:
+              COMPOSE_FILE_NAME: ${{ inputs.compose_file }}
+              PROJECT_NAME: ${{ inputs.project_name }}
+          run: docker compose -f "$COMPOSE_FILE_NAME" --project-name "$PROJECT_NAME" up -d
 
         - name: Short sleep to let it startup
           shell: bash

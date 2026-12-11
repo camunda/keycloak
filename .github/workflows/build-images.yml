@@ -161,11 +161,11 @@ jobs:
                       secret/data/products/infrastructure-experience/ci/common DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
-              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-              with:
-                  registry: ${{ env.CONTAINER_REGISTRY_HUB }}
-                  username: ${{ steps.secrets.outputs.DOCKERHUB_USER }}
-                  password: ${{ steps.secrets.outputs.DOCKERHUB_PASSWORD }}
+              env:
+                  REGISTRY: ${{ env.CONTAINER_REGISTRY_HUB }}
+                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.DOCKERHUB_USER }}
+                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.DOCKERHUB_PASSWORD }}
+              run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
               id: version-vars
@@ -232,13 +232,20 @@ jobs:
                   echo "full_image_name=${full_image_name}" | tee -a "$GITHUB_OUTPUT"
 
             ## Write for matrix outputs workaround
-            - uses: cloudposse/github-action-matrix-outputs-write@ed06cf3a6bf23b8dce36d1cf0d63123885bb8375 # v1
-              id: out
+            - name: Write matrix outputs
+              env:
+                  STEP_NAME: ${{ github.job }}
+                  MATRIX_KEY: ${{ matrix.keycloak_version }}
+                  FULL_IMAGE_NAME: ${{ steps.compute-image-name-step.outputs.full_image_name }}
+              run: |
+                  jq -cn --arg key "$MATRIX_KEY" --arg value "$FULL_IMAGE_NAME" '{($key): {full_image_name: $value}}' > "$STEP_NAME"
+
+            - name: Upload matrix outputs
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
-                  matrix-step-name: ${{ github.job }}
-                  matrix-key: ${{ matrix.keycloak_version }}
-                  outputs: |-
-                      full_image_name: ${{ steps.compute-image-name-step.outputs.full_image_name }}
+                  name: matrix-outputs-${{ github.job }}-${{ matrix.keycloak_version }}
+                  path: ${{ github.job }}
+                  if-no-files-found: error
 
             - name: Observe build status
               if: always()
@@ -309,11 +316,11 @@ jobs:
                       secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
 
             - name: Login to the registry
-              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-              with:
-                  registry: ${{ env.CONTAINER_REGISTRY_CI }}
-                  username: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  password: ${{ steps.secrets.outputs.MACHINE_PWD }}
+              env:
+                  REGISTRY: ${{ env.CONTAINER_REGISTRY_CI }}
+                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.MACHINE_PWD }}
+              run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
               id: version-vars
@@ -442,18 +449,18 @@ jobs:
                       secret/data/products/infrastructure-experience/ci/common DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
-              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-              with:
-                  registry: ${{ env.CONTAINER_REGISTRY_HUB }}
-                  username: ${{ steps.secrets.outputs.DOCKERHUB_USER }}
-                  password: ${{ steps.secrets.outputs.DOCKERHUB_PASSWORD }}
+              env:
+                  REGISTRY: ${{ env.CONTAINER_REGISTRY_HUB }}
+                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.DOCKERHUB_USER }}
+                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.DOCKERHUB_PASSWORD }}
+              run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Login to the registry
-              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-              with:
-                  registry: ${{ env.CONTAINER_REGISTRY_CI }}
-                  username: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  password: ${{ steps.secrets.outputs.MACHINE_PWD }}
+              env:
+                  REGISTRY: ${{ env.CONTAINER_REGISTRY_CI }}
+                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.MACHINE_PWD }}
+              run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
               id: version-vars
@@ -746,11 +753,11 @@ jobs:
                       secret/data/products/infrastructure-experience/ci/common DOCKERHUB_PASSWORD;
 
             - name: Login to the registry
-              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-              with:
-                  registry: ${{ env.CONTAINER_REGISTRY_CI }}
-                  username: ${{ steps.secrets.outputs.MACHINE_USR }}
-                  password: ${{ steps.secrets.outputs.MACHINE_PWD }}
+              env:
+                  REGISTRY: ${{ env.CONTAINER_REGISTRY_CI }}
+                  REGISTRY_USERNAME: ${{ steps.secrets.outputs.MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ steps.secrets.outputs.MACHINE_PWD }}
+              run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Extract version variables
               id: version-vars
@@ -792,11 +799,11 @@ jobs:
                   fi
 
             - name: Login to the publishing registry
-              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-              with:
-                  registry: ${{ steps.publishing-registry.outputs.publishing_registry }}
-                  username: ${{ steps.publishing-registry.outputs.publishing_registry_username }}
-                  password: ${{ steps.publishing-registry.outputs.publishing_registry_password }}
+              env:
+                  REGISTRY: ${{ steps.publishing-registry.outputs.publishing_registry }}
+                  REGISTRY_USERNAME: ${{ steps.publishing-registry.outputs.publishing_registry_username }}
+                  REGISTRY_PASSWORD: ${{ steps.publishing-registry.outputs.publishing_registry_password }}
+              run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
             - name: Set Keycloak Version
               id: set-keycloak-version
