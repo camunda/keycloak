@@ -27,7 +27,7 @@ nodejs 24.22.3
 
 pre-commit 4.7.0
 
-python 3.15.2
+python 3.15.3
 
 # renovate: datasource=npm depName=renovate
 renovate 45.20.5
