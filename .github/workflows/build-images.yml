@@ -305,8 +305,8 @@ jobs:
                   jwtGithubAudience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   exportEnv: false
                   secrets: |
-                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
-                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
+                      secret/data/products/smx/ci/harbor-readonly password | MACHINE_PWD;
+                      secret/data/products/smx/ci/harbor-readonly username | MACHINE_USR;
 
             - name: Login to the registry
               uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
@@ -432,8 +432,8 @@ jobs:
                   jwtGithubAudience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   exportEnv: true
                   secrets: |
-                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
-                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
+                      secret/data/products/smx/ci/harbor-readonly password | MACHINE_PWD;
+                      secret/data/products/smx/ci/harbor-readonly username | MACHINE_USR;
 
                       secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_PASSWORD | postgres_superuser_password;
                       secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_USERNAME | postgres_superuser;
