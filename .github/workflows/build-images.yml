@@ -134,7 +134,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1c9e88bc41e16781455ed24f4f5f25b81f21306 # infraex-common-config#692
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}
@@ -283,7 +283,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1c9e88bc41e16781455ed24f4f5f25b81f21306 # infraex-common-config#692
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -410,7 +410,7 @@ jobs:
                   libreadline-dev tk tk-dev
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1c9e88bc41e16781455ed24f4f5f25b81f21306 # infraex-common-config#692
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -719,7 +719,7 @@ jobs:
                   buildx-install: true
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1c9e88bc41e16781455ed24f4f5f25b81f21306 # infraex-common-config#692
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}
@@ -985,7 +985,7 @@ jobs:
         steps:
             - name: Notify in Slack in case of failure
               id: slack-notification
-              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@ed4352772641c72667c907d841bb45acc206ec9c # 3.0.19
+              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
               with:
                   vault_addr: ${{ secrets.VAULT_ADDR }}
                   vault_jwt_path: ${{ secrets.VAULT_JWT_PATH }}
