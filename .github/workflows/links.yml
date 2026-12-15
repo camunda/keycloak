@@ -44,7 +44,7 @@ jobs:
                   restore-keys: cache-lychee-
 
             - name: Link Checker
-              uses: camunda/infraex-common-config/.github/actions/lychee-link-check@22dea12882f57c4d83f9b3eef71feea1c1760f2d # feat/shared-composites
+              uses: camunda/infraex-common-config/.github/actions/lychee-link-check@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
               with:
                   config: ./lychee-links.toml
                   token: ${{ secrets.GITHUB_TOKEN }}
