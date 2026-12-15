@@ -118,12 +118,4 @@
       "schedule": ["at any time"],
     },
   ],
-  hostRules: [
-    {
-      hostType: 'docker',
-      matchHost: 'https://registry.camunda.cloud',
-      username: '{{ secrets.INFRAEX_HARBOR_REGISTRY_USERNAME }}',
-      password: '{{ secrets.INFRAEX_HARBOR_REGISTRY_PASSWORD }}',
-    },
-  ],
 }
