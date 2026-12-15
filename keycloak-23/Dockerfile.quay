@@ -15,7 +15,7 @@ FROM docker.io/camunda/identity:latest@sha256:72fef610e2fbbc39bafc6b04c433b02d0b
 FROM docker.io/almalinux:minimal@sha256:61a5d87b6ef31f1db8ac1a6f24fe99bc90e93ecc1234c56a61fc5caf980d8a3b AS minimal-build
 
 # renovate: datasource=github-tags depName=aws/aws-advanced-jdbc-wrapper
-ARG AWS_JDBC_WRAPPER_VERSION=4.7.0
+ARG AWS_JDBC_WRAPPER_VERSION=4.8.0
 
 # Install required packages for building
 # hadolint ignore=DL3041 # AlmaLinux serves only the current maven build, so a pinned version fails the build after the next update
@@ -56,7 +56,7 @@ ARG BASE_IMAGE_TAG
 ARG BASE_IMAGE_DIGEST
 
 # renovate: datasource=github-tags depName=aws/aws-advanced-jdbc-wrapper
-ARG AWS_JDBC_WRAPPER_VERSION=4.7.0
+ARG AWS_JDBC_WRAPPER_VERSION=4.8.0
 
 # Copy the AWS JDBC drivers and theme from minimal-build stage
 COPY --chown=keycloak:keycloak --from=minimal-build /opt/keycloak/providers/ /opt/keycloak/providers/
