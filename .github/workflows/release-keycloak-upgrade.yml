@@ -244,7 +244,7 @@ jobs:
         steps:
             - name: Notify in Slack in case of failure
               id: slack-notification
-              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
               with:
                   vault_addr: ${{ secrets.VAULT_ADDR }}
                   vault_jwt_path: ${{ secrets.VAULT_JWT_PATH }}
