@@ -11,11 +11,9 @@ Navigate to the `keycloak-<version>` directory (e.g. `keycloak-24`) and execute 
 ## Requirements
 
 To gather all specifics versions of this project, we use:
-- [asdf](https://asdf-vm.com/) version manager (see [installation](https://asdf-vm.com/guide/getting-started.html)).
-- [just](https://github.com/casey/just) as a command runner
-  - install it using asdf: `asdf plugin add just && asdf install just`
+- [just](https://github.com/casey/just) as a command runner (see [installation](https://just.systems/man/en/packages.html)).
 
-Then we will install all the tooling listed in the `.tool-versions` of this root project using just:
+Then we will install all the tooling listed in the `.tool-versions` of this root project using just. The tools come from their vendors' release pages, without asdf, and go to `~/.camunda-tools/bin`: add that folder to your `PATH`.
 ```bash
 just install-tooling
 
