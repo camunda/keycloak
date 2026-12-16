@@ -156,8 +156,8 @@ jobs:
                       secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
                       secret/data/products/smx/ci/camunda-registry MACHINE_USR;
 
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_USER;
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_PASSWORD;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_USER;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
@@ -449,8 +449,8 @@ jobs:
                       secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_PASSWORD | postgres_superuser_password;
                       secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_USERNAME | postgres_superuser;
 
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_USER;
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_PASSWORD;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_USER;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
