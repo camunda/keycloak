@@ -134,7 +134,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}
@@ -144,20 +144,20 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
                   path: ${{ secrets.VAULT_JWT_PATH }}
-                  role: ${{ secrets.VAULT_JWT_ROLE }}
+                  role: github-actions-smx-ci
                   jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   export_env: 'false'
                   secrets: |
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
 
-                      secret/data/products/infrastructure-experience/ci/common DOCKERHUB_USER;
-                      secret/data/products/infrastructure-experience/ci/common DOCKERHUB_PASSWORD;
+                      secret/data/products/smx/ci/dockerhub DOCKERHUB_USER;
+                      secret/data/products/smx/ci/dockerhub DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
@@ -232,7 +232,7 @@ jobs:
 
             ## Write for matrix outputs workaround
             - name: Write matrix outputs
-              uses: camunda/infraex-common-config/.github/actions/matrix-outputs-write@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/.github/actions/matrix-outputs-write@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
               with:
                   matrix-step-name: ${{ github.job }}
                   matrix-key: ${{ matrix.keycloak_version }}
@@ -289,7 +289,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -301,17 +301,17 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
                   path: ${{ secrets.VAULT_JWT_PATH }}
-                  role: ${{ secrets.VAULT_JWT_ROLE }}
+                  role: github-actions-smx-ci
                   jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   export_env: 'false'
                   secrets: |
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
 
             - name: Login to the registry
               env:
@@ -422,7 +422,7 @@ jobs:
                   libreadline-dev tk tk-dev
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -434,23 +434,23 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
                   path: ${{ secrets.VAULT_JWT_PATH }}
-                  role: ${{ secrets.VAULT_JWT_ROLE }}
+                  role: github-actions-smx-ci
                   jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   export_env: 'true'
                   secrets: |
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
 
-                      secret/data/products/infrastructure-experience/aurorapg AURORA_POSTGRESQL_PASSWORD | postgres_superuser_password;
-                      secret/data/products/infrastructure-experience/aurorapg AURORA_POSTGRESQL_USERNAME | postgres_superuser;
+                      secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_PASSWORD | postgres_superuser_password;
+                      secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_USERNAME | postgres_superuser;
 
-                      secret/data/products/infrastructure-experience/ci/common DOCKERHUB_USER;
-                      secret/data/products/infrastructure-experience/ci/common DOCKERHUB_PASSWORD;
+                      secret/data/products/smx/ci/dockerhub DOCKERHUB_USER;
+                      secret/data/products/smx/ci/dockerhub DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
@@ -745,7 +745,7 @@ jobs:
                   buildx-install: true
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}
@@ -755,20 +755,20 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
                   path: ${{ secrets.VAULT_JWT_PATH }}
-                  role: ${{ secrets.VAULT_JWT_ROLE }}
+                  role: github-actions-smx-ci
                   jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   export_env: 'false'
                   secrets: |
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_PWD;
-                      secret/data/products/infrastructure-experience/ci/common MACHINE_USR;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
+                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
 
-                      secret/data/products/infrastructure-experience/ci/common DOCKERHUB_USER;
-                      secret/data/products/infrastructure-experience/ci/common DOCKERHUB_PASSWORD;
+                      secret/data/products/smx/ci/dockerhub DOCKERHUB_USER;
+                      secret/data/products/smx/ci/dockerhub DOCKERHUB_PASSWORD;
 
             - name: Login to the registry
               env:
@@ -1019,7 +1019,7 @@ jobs:
         steps:
             - name: Notify in Slack in case of failure
               id: slack-notification
-              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@dd458df3635e45f5b1d007877bb004d467858952 # 3.0.26
+              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
               with:
                   vault_addr: ${{ secrets.VAULT_ADDR }}
                   vault_jwt_path: ${{ secrets.VAULT_JWT_PATH }}
