@@ -156,8 +156,8 @@ jobs:
                       secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
                       secret/data/products/smx/ci/camunda-registry MACHINE_USR;
 
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_USER;
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_PASSWORD;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_USER;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
@@ -310,8 +310,8 @@ jobs:
                   jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   export_env: 'false'
                   secrets: |
-                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
-                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
+                      secret/data/products/smx/ci/harbor-readonly password | MACHINE_PWD;
+                      secret/data/products/smx/ci/harbor-readonly username | MACHINE_USR;
 
             - name: Login to the registry
               env:
@@ -319,6 +319,25 @@ jobs:
                   REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
                   REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
               run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
+
+            - name: Verify read-only Harbor permissions
+              if: strategy.job-index == 0
+              shell: bash
+              env:
+                  REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
+              run: |
+                  set -euo pipefail
+                  harbor_get() {
+                    printf 'machine %s login %s password %s\n' "$CONTAINER_REGISTRY_CI" "$REGISTRY_USERNAME" "$REGISTRY_PASSWORD" |
+                      curl -fsS --netrc-file /dev/stdin "https://${CONTAINER_REGISTRY_CI}/api/v2.0/$1"
+                  }
+                  project_id=$(harbor_get "projects/${CONTAINER_IMAGE_NAME_CI%%/*}" | jq -er '.project_id | numbers')
+                  harbor_get "users/current/permissions?scope=/project/${project_id}&relative=true" |
+                    jq -er 'if any(.[]; .resource == "repository" and .action == "pull") and
+                               all(.[]; .action == "pull" or .action == "read" or .action == "list")
+                            then "Harbor allows repository pulls and no writes"
+                            else error("Expected pull-only access to the CI project") end'
 
             - name: Extract version variables
               id: version-vars
@@ -443,14 +462,14 @@ jobs:
                   jwt_audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   export_env: 'true'
                   secrets: |
-                      secret/data/products/smx/ci/camunda-registry MACHINE_PWD;
-                      secret/data/products/smx/ci/camunda-registry MACHINE_USR;
+                      secret/data/products/smx/ci/harbor-readonly password | MACHINE_PWD;
+                      secret/data/products/smx/ci/harbor-readonly username | MACHINE_USR;
 
                       secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_PASSWORD | postgres_superuser_password;
                       secret/data/products/smx/ci/aurora AURORA_POSTGRESQL_USERNAME | postgres_superuser;
 
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_USER;
-                      secret/data/products/smx/ci/dockerhub DOCKERHUB_PASSWORD;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_USER;
+                      secret/data/products/smx/ci/dockerhub-readonly DOCKERHUB_PASSWORD;
 
             - name: Login to the dockerhub registry # prevents pull limit rate
               env:
@@ -995,7 +1014,7 @@ jobs:
                   vault-addr: ${{ secrets.VAULT_ADDR }}
                   vault-auth-method: jwt
                   vault-jwt-path: ${{ secrets.VAULT_JWT_PATH }}
-                  vault-jwt-role: ${{ secrets.VAULT_JWT_ROLE }}
+                  vault-jwt-role: github-actions-smx-infra-extras-ci
                   vault-jwt-audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   notify-back-on-error: 'true'
 
