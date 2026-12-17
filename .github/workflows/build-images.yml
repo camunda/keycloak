@@ -995,7 +995,7 @@ jobs:
                   vault-addr: ${{ secrets.VAULT_ADDR }}
                   vault-auth-method: jwt
                   vault-jwt-path: ${{ secrets.VAULT_JWT_PATH }}
-                  vault-jwt-role: ${{ secrets.VAULT_JWT_ROLE }}
+                  vault-jwt-role: github-actions-smx-infra-extras-ci
                   vault-jwt-audience: ${{ secrets.VAULT_JWT_AUDIENCE }}
                   notify-back-on-error: 'true'
 
