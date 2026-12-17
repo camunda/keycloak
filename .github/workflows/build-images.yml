@@ -320,6 +320,25 @@ jobs:
                   REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
               run: printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
+            - name: Verify read-only Harbor permissions
+              if: strategy.job-index == 0
+              shell: bash
+              env:
+                  REGISTRY_USERNAME: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
+                  REGISTRY_PASSWORD: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_PWD }}
+              run: |
+                  set -euo pipefail
+                  harbor_get() {
+                    printf 'machine %s login %s password %s\n' "$CONTAINER_REGISTRY_CI" "$REGISTRY_USERNAME" "$REGISTRY_PASSWORD" |
+                      curl -fsS --netrc-file /dev/stdin "https://${CONTAINER_REGISTRY_CI}/api/v2.0/$1"
+                  }
+                  project_id=$(harbor_get "projects/${CONTAINER_IMAGE_NAME_CI%%/*}" | jq -er '.project_id | numbers')
+                  harbor_get "users/current/permissions?scope=/project/${project_id}&relative=true" |
+                    jq -er 'if any(.[]; .resource == "repository" and .action == "pull") and
+                               all(.[]; .action == "pull" or .action == "read" or .action == "list")
+                            then "Harbor allows repository pulls and no writes"
+                            else error("Expected pull-only access to the CI project") end'
+
             - name: Extract version variables
               id: version-vars
               uses: ./.github/actions/extract-version-vars
