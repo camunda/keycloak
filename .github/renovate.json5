@@ -117,6 +117,16 @@
       "matchUpdateTypes": ["pin", "digest", "patch"],
       "schedule": ["at any time"],
     },
+    // The shared preset also gates non-docker.io images (quay.io, registry.camunda.cloud)
+    // behind Dependency Dashboard approval and a 7-day minimum release age. Keycloak
+    // patch releases usually fix CVEs, so open their PRs as soon as they are published.
+    {
+      "matchDatasources": ["docker"],
+      "matchFileNames": ["keycloak-*/bases.yml", "keycloak-*/Dockerfile*"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "dependencyDashboardApproval": false,
+      "minimumReleaseAge": null,
+    },
   ],
   hostRules: [
     {
