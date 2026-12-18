@@ -50,10 +50,6 @@
       "enabled": true,
       "addLabels": ["dependencies", "docker"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      // Override the shared preset which restricts patch/pin/digest updates to Sundays.
-      // Keycloak base image CVE patches must be picked up daily so the daily
-      // release-keycloak-upgrade workflow can publish them promptly.
-      "schedule": ["at any time"],
     },
     {
       "matchManagers": ["helm-values"],
@@ -90,11 +86,6 @@
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(:?-(?<compatibility>.+)(?<build>\\d+)-r(?<revision>\\d+))?$",
       "enabled": true,
       "addLabels": ["dependencies", "docker"],
-      // Same daily-update override as the bases.yml rule so CVE patches in the
-      // keycloak-*/Dockerfile files are not held back to Sundays by the shared
-      // preset. This rule only matches the exact keycloak-*/Dockerfile path via
-      // matchFileNames (Dockerfile.quay and other variants are not in scope).
-      "schedule": ["at any time"],
     },
     {
       "matchManagers": ["dockerfile"],
@@ -103,27 +94,16 @@
       "matchUpdateTypes": ["major"],
       "enabled": false,
     },
-    // The check-changes job of release-keycloak-upgrade triggers on any
-    // keycloak-*/Dockerfile* change (it greps the `Dockerfile` prefix, so
-    // Dockerfile.quay is included). Ensure digest/pin/patch updates in ALL of
-    // those files (e.g. the almalinux base OS and identity theme layers in
-    // Dockerfile.quay) are detected daily too, instead of the Sundays-only
-    // schedule from the shared preset. Schedule-only override: versioning and
-    // grouping for the plain Dockerfile are handled by the dedicated rule above.
-    {
-      "matchManagers": ["dockerfile"],
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["keycloak-*/Dockerfile*"],
-      "matchUpdateTypes": ["pin", "digest", "patch"],
-      "schedule": ["at any time"],
-    },
-    // The shared preset also gates non-docker.io images (quay.io, registry.camunda.cloud)
-    // behind Dependency Dashboard approval and a 7-day minimum release age. Keycloak
-    // patch releases usually fix CVEs, so open their PRs as soon as they are published.
+    // Keycloak updates usually carry CVE fixes, and the daily release-keycloak-upgrade
+    // workflow publishes whatever lands. Lift the shared preset gates for every
+    // keycloak-*/bases.yml and keycloak-*/Dockerfile* update: weekend-only schedule,
+    // 7-day minimum release age, and Dependency Dashboard approval for non-docker.io
+    // registries (quay.io, registry.camunda.cloud).
     {
       "matchDatasources": ["docker"],
       "matchFileNames": ["keycloak-*/bases.yml", "keycloak-*/Dockerfile*"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "schedule": ["at any time"],
       "dependencyDashboardApproval": false,
       "minimumReleaseAge": null,
     },
