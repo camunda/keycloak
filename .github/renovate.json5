@@ -94,18 +94,24 @@
       "matchUpdateTypes": ["major"],
       "enabled": false,
     },
-    // Keycloak updates usually carry CVE fixes, and the daily release-keycloak-upgrade
-    // workflow publishes whatever lands. Lift the shared preset gates for every
-    // keycloak-*/bases.yml and keycloak-*/Dockerfile* update: weekend-only schedule,
-    // 7-day minimum release age, and Dependency Dashboard approval for non-docker.io
-    // registries (quay.io, registry.camunda.cloud).
+    // The daily release-keycloak-upgrade workflow publishes whatever lands in
+    // keycloak-*/bases.yml and keycloak-*/Dockerfile*, so check those updates daily
+    // instead of on the weekend schedule of the shared preset.
     {
       "matchDatasources": ["docker"],
       "matchFileNames": ["keycloak-*/bases.yml", "keycloak-*/Dockerfile*"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "schedule": ["at any time"],
+    },
+    // Keycloak patch releases carry CVE fixes. The shared preset holds non-docker.io
+    // images for Dependency Dashboard approval (infraex-common-config#685), which delayed
+    // Keycloak 26.8.3. Open patch PRs for the two Keycloak base images at once; minor
+    // updates and all other images keep the gate.
+    {
+      "matchPackageNames": ["quay.io/keycloak/keycloak", "registry.camunda.cloud/vendor-ee/keycloak"],
+      "matchFileNames": ["keycloak-*/bases.yml"],
+      "matchUpdateTypes": ["patch", "pin", "digest"],
       "dependencyDashboardApproval": false,
-      "minimumReleaseAge": null,
     },
   ],
   hostRules: [
