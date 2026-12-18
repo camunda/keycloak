@@ -134,7 +134,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}
@@ -144,7 +144,7 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
@@ -199,7 +199,7 @@ jobs:
 
             - name: Build image using Camunda docker build
               id: build-image-step
-              uses: camunda/infra-global-github-actions/build-docker-image@d54c4bb50dbcbf50e5ba177db504b8b97ce20a8d # main
+              uses: camunda/infra-global-github-actions/build-docker-image@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
               with:
                   registry_host: ${{ env.CONTAINER_REGISTRY_CI }}
                   registry_username: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
@@ -232,7 +232,7 @@ jobs:
 
             ## Write for matrix outputs workaround
             - name: Write matrix outputs
-              uses: camunda/infraex-common-config/.github/actions/matrix-outputs-write@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/matrix-outputs-write@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               with:
                   matrix-step-name: ${{ github.job }}
                   matrix-key: ${{ matrix.keycloak_version }}
@@ -259,7 +259,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: [build-image]
         steps:
-            - uses: camunda/infra-global-github-actions/matrix-outputs-read@d54c4bb50dbcbf50e5ba177db504b8b97ce20a8d # main
+            - uses: camunda/infra-global-github-actions/matrix-outputs-read@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
               id: read
               with:
                   matrix-step-name: build-image
@@ -289,7 +289,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -301,7 +301,7 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
@@ -441,7 +441,7 @@ jobs:
                   libreadline-dev tk tk-dev
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
 
             - name: Set Keycloak Image Name
               id: set-keycloak-image-name
@@ -453,7 +453,7 @@ jobs:
                   echo "keycloak_image_name=${keycloak_image_name}" | tee -a "$GITHUB_ENV"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
@@ -755,7 +755,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install if required common software tooling
-              uses: camunda/infra-global-github-actions/common-tooling@d54c4bb50dbcbf50e5ba177db504b8b97ce20a8d # main
+              uses: camunda/infra-global-github-actions/common-tooling@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
               with:
                   node-enabled: false
                   java-enabled: false
@@ -764,7 +764,7 @@ jobs:
                   buildx-install: true
 
             - name: Install asdf tools with cache
-              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/./.github/actions/asdf-install-tooling@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
 
             - name: Apply on-demand bases override
               if: ${{ inputs.bases_override != '' }}
@@ -774,7 +774,7 @@ jobs:
               run: ./.github/scripts/utils/apply_bases_override.sh "${KEYCLOAK_MAJOR}"
 
             - name: Import secrets
-              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/vault-secrets@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               id: secrets
               with:
                   url: ${{ secrets.VAULT_ADDR }}
@@ -986,7 +986,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Retrigger job
-              uses: camunda/infra-global-github-actions/rerun-failed-run@d54c4bb50dbcbf50e5ba177db504b8b97ce20a8d # main
+              uses: camunda/infra-global-github-actions/rerun-failed-run@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
               with:
                   # Matched as regexes, joined with `|`, against the logs of the failed steps and
                   # the failure annotations of the run, by
@@ -1038,7 +1038,7 @@ jobs:
         steps:
             - name: Notify in Slack in case of failure
               id: slack-notification
-              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               with:
                   vault_addr: ${{ secrets.VAULT_ADDR }}
                   vault_jwt_path: ${{ secrets.VAULT_JWT_PATH }}

@@ -44,7 +44,7 @@ jobs:
                   restore-keys: cache-lychee-
 
             - name: Link Checker
-              uses: camunda/infraex-common-config/.github/actions/lychee-link-check@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/lychee-link-check@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               with:
                   config: ./lychee-links.toml
                   token: ${{ secrets.GITHUB_TOKEN }}
@@ -54,7 +54,7 @@ jobs:
             - name: Notify in Slack in case of failure
               id: slack-notification
               if: failure() && github.event_name == 'schedule'
-              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@a1d7a62f44ca9230e3ee89845b50508d113f02b8 # 3.0.27
+              uses: camunda/infraex-common-config/.github/actions/report-failure-on-slack@a8235013b841108b1466013d3451e60a0fcdd83c # 3.0.30
               with:
                   vault_addr: ${{ secrets.VAULT_ADDR }}
                   vault_jwt_path: ${{ secrets.VAULT_JWT_PATH }}
