@@ -18,7 +18,7 @@ ARG BASE_IMAGE_DIGEST=""
 # ============================================================================
 
 # We use the identity image to copy the keycloak theme
-FROM docker.io/camunda/identity:latest@sha256:433bb63ad8c31024a3dfa59cc4449eb42d9d4c14368a9ecac49e4887f751218b AS identity
+FROM docker.io/camunda/identity:latest@sha256:2880db94bad4936986515a9bebfe72d569f8a228d8d8549f5479f6070083961c AS identity
 
 # Building builder image
 FROM ${BASE_IMAGE_NAME}:${BASE_IMAGE_TAG}@${BASE_IMAGE_DIGEST} AS builder
