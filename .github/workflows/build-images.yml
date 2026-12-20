@@ -199,7 +199,7 @@ jobs:
 
             - name: Build image using Camunda docker build
               id: build-image-step
-              uses: camunda/infra-global-github-actions/build-docker-image@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
+              uses: camunda/infra-global-github-actions/build-docker-image@f8f96d13db0451c586331a2224e5d38344c77aaf # main
               with:
                   registry_host: ${{ env.CONTAINER_REGISTRY_CI }}
                   registry_username: ${{ fromJSON(steps.secrets.outputs.secrets).MACHINE_USR }}
@@ -259,7 +259,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: [build-image]
         steps:
-            - uses: camunda/infra-global-github-actions/matrix-outputs-read@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
+            - uses: camunda/infra-global-github-actions/matrix-outputs-read@f8f96d13db0451c586331a2224e5d38344c77aaf # main
               id: read
               with:
                   matrix-step-name: build-image
@@ -755,7 +755,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install if required common software tooling
-              uses: camunda/infra-global-github-actions/common-tooling@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
+              uses: camunda/infra-global-github-actions/common-tooling@f8f96d13db0451c586331a2224e5d38344c77aaf # main
               with:
                   node-enabled: false
                   java-enabled: false
@@ -986,7 +986,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Retrigger job
-              uses: camunda/infra-global-github-actions/rerun-failed-run@4014913f026fe5eacf5d8b7a6d574922dbd2778b # main
+              uses: camunda/infra-global-github-actions/rerun-failed-run@f8f96d13db0451c586331a2224e5d38344c77aaf # main
               with:
                   # Matched as regexes, joined with `|`, against the logs of the failed steps and
                   # the failure annotations of the run, by
